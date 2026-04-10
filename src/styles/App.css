@@ -1,0 +1,917 @@
+/* ========================================
+   キングダム乱 キャンペーンサイト スタイル
+   テーマ: ダーク × ゴールド × 朱色
+======================================== */
+
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap");
+
+/* カラー変数 */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dark: #8b6914;
+  --red: #8b1a1a;
+  --red-light: #cc2200;
+  --dark-bg: #0d0b08;
+  --dark-card: #1a1510;
+  --dark-border: #2e2518;
+  --text-primary: #f0e6cc;
+  --text-secondary: #a89060;
+  --text-muted: #6b5a3e;
+  --correct: #2e7d32;
+  --incorrect: #8b1a1a;
+}
+
+/* リセット */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   共通レイアウト
+======================================== */
+
+.app {
+  min-height: 100vh;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 背景オーバーレイ（テクスチャ風） */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at top, rgba(139, 26, 26, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #0d0b08 0%, #120e08 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================================
+   ランディングページ
+======================================== */
+
+.landing-page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dark-bg);
+}
+
+/* ヘッダー */
+.lp-header {
+  padding: 16px 16px 0;
+  background-color: #000;
+}
+
+.lp-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+/* フル幅画像 */
+.lp-full-img {
+  width: 100%;
+  display: block;
+}
+
+/* KV・バー */
+.lp-kv,
+.lp-bar {
+  width: 100%;
+}
+
+.lp-bar {
+  margin-bottom: 24px;
+}
+
+/* セクション */
+.lp-section {
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.lp-section-gap {
+  margin-top: 32px;
+}
+
+/* h2画像＋テキスト重ね */
+.lp-h2-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.lp-h2-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-family: "Noto Serif JP", serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+}
+
+/* テキスト枠 */
+.lp-box {
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  background: #000;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-box-overview {
+  text-align: center;
+}
+
+.lp-box p {
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.7;
+}
+
+.lp-box-lead {
+  font-size: 16px !important;
+  font-weight: 700;
+  color: #fff !important;
+}
+
+.lp-box-center {
+  text-align: center;
+}
+
+.lp-box-notes p {
+  font-size: 13px !important;
+  color: #fff !important;
+}
+
+/* ボタン（画像＋テキスト重ね） */
+.lp-btn-wrap {
+  padding: 8px 16px;
+}
+
+.lp-btn {
+  position: relative;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.lp-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.lp-btn:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.lp-btn-label {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.lp-btn-img {
+  width: 50%;
+  display: block;
+  margin: 0 auto;
+}
+
+.lp-btn-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: "Noto Serif JP", serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+/* フッター */
+.lp-footer {
+  padding: 24px 16px;
+  text-align: center;
+  border-top: 1px solid var(--dark-border);
+  margin-top: 16px;
+}
+
+.lp-footer p {
+  font-size: 11px;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* ========================================
+   クイズページ（新デザイン）
+======================================== */
+
+.qz-page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.qz-kv {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.qz-container {
+  width: 100%;
+  padding: 0 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 進捗バー */
+.qz-progress-wrap {
+  width: 100%;
+}
+
+.qz-progress-label {
+  text-align: right;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.qz-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.qz-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* 問題カード */
+.qz-card {
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qz-question-num {
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: 0.12em;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+}
+
+.qz-question-text {
+  font-family: "Noto Serif JP", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* 2択ボタン */
+.qz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qz-choice {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.qz-choice:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.1);
+}
+
+.qz-choice.selected {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.15);
+}
+
+.qz-choice.correct {
+  border-color: #2e7d32;
+  background: rgba(46,125,50,0.2);
+}
+
+.qz-choice.incorrect {
+  border-color: #8b1a1a;
+  background: rgba(139,26,26,0.2);
+}
+
+/* 回答するボタン */
+.qz-btn-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.qz-btn {
+  position: relative;
+  width: 60%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.qz-btn:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.qz-btn:active {
+  transform: translateY(0);
+}
+
+.qz-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qz-btn-img {
+  width: 100%;
+  display: block;
+}
+
+.qz-btn-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: "Noto Serif JP", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  pointer-events: none;
+}
+
+/* 戻るリンク */
+.qz-back-link {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px;
+  transition: opacity 0.2s;
+}
+
+.qz-back-link:hover {
+  opacity: 0.7;
+}
+
+/* 著作権 */
+.qz-copyright {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 結果カード */
+.qz-result-card {
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.qz-result-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.qz-result-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.qz-score-number {
+  font-family: "Noto Serif JP", serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.qz-score-sep,
+.qz-score-total {
+  font-size: 28px;
+  color: #fff;
+}
+
+.qz-score-label {
+  font-size: 16px;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.qz-result-msg {
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.8;
+}
+
+/* ========================================
+   クイズページ（旧クラス・未使用）
+======================================== */
+
+.quiz-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* プログレスバー */
+.progress-bar-wrap {
+  width: 100%;
+}
+
+.progress-label {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--dark-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* 問題カード */
+.question-card {
+  width: 100%;
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-top: 2px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.question-number {
+  font-size: 13px;
+  color: var(--gold-dark);
+  letter-spacing: 0.1em;
+  font-family: "Noto Serif JP", serif;
+}
+
+.question-text {
+  font-family: "Noto Serif JP", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 選択肢 */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--dark-border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--gold-dark);
+  background: rgba(201, 168, 76, 0.07);
+  color: var(--text-primary);
+}
+
+.choice-btn.selected {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--text-primary);
+}
+
+.choice-btn.correct {
+  border-color: var(--correct);
+  background: rgba(46, 125, 50, 0.15);
+  color: #a5d6a7;
+}
+
+.choice-btn.incorrect {
+  border-color: var(--incorrect);
+  background: rgba(139, 26, 26, 0.15);
+  color: #ef9a9a;
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.choice-text {
+  flex: 1;
+}
+
+/* 確定ボタン */
+.confirm-button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, #5a4010 100%);
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  color: var(--gold-light);
+  font-family: "Noto Serif JP", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.confirm-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  box-shadow: 0 0 16px rgba(201, 168, 76, 0.3);
+}
+
+.confirm-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 戻るリンク */
+.back-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   結果カード
+======================================== */
+
+.result-card {
+  width: 100%;
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-top: 2px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.result-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+}
+
+.result-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.score-number {
+  font-family: "Noto Serif JP", serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.score-separator,
+.score-total {
+  font-size: 32px;
+  color: var(--text-muted);
+}
+
+.score-label {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
+.result-message {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ========================================
+   動画ページ（新デザイン）
+======================================== */
+
+.vp-ok {
+  width: 100%;
+}
+
+.vp-bar {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.vp-message {
+  font-family: "Noto Serif JP", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.vp-video-wrap {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.vp-video {
+  width: 100%;
+  display: block;
+}
+
+.vp-description {
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.vp-btn-gap {
+  margin-top: 8px;
+}
+
+/* ========================================
+   動画ページ（旧デザイン）
+======================================== */
+
+.video-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.unlock-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 100px;
+  background: rgba(201, 168, 76, 0.08);
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  font-family: "Noto Serif JP", serif;
+}
+
+.unlock-icon {
+  font-size: 16px;
+}
+
+.video-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.video-description {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* YouTube埋め込み */
+.video-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.youtube-embed {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  gap: 8px;
+}
+
+.video-error a {
+  color: var(--gold);
+}
+
+/* シェアボタン */
+.share-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.x-share {
+  background: #000;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.x-share:hover {
+  background: #111;
+  border-color: #555;
+}
+
+/* ========================================
+   レスポンシブ
+======================================== */
+
+@media (max-width: 480px) {
+  .campaign-title {
+    font-size: 26px;
+  }
+
+  .question-text {
+    font-size: 17px;
+  }
+
+  .score-number {
+    font-size: 48px;
+  }
+
+  .result-title {
+    font-size: 28px;
+  }
+
+  .video-title {
+    font-size: 22px;
+  }
+}
